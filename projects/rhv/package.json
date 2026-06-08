@@ -1,0 +1,25 @@
+{
+  "name": "ray-health-vault-banner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "render:rhv": "node scripts/render-rhv-pdf.mjs"
+  },
+  "dependencies": {
+    "@types/node": "^25.9.1",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.4.21",
+    "mupdf": "^1.27.0",
+    "next": "^16.2.6",
+    "postcss": "^8.5.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "tailwindcss": "^3.4.18",
+    "typescript": "^6.0.3"
+  }
+}

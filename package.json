@@ -1,0 +1,16 @@
+{
+  "name": "case-studies-portfolio",
+  "version": "1.0.0",
+  "description": "Unified repository and build workflow for Case Studies Portfolio",
+  "main": "build.js",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "serve dist -l 3000",
+    "dev": "node dev.js"
+  },
+  "dependencies": {
+    "http-proxy": "^1.18.1",
+    "serve": "^14.2.4"
+  },
+  "private": true
+}

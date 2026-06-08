@@ -1,0 +1,49 @@
+{
+  "pages": [
+    {
+      "src": "/assets/pdf-pages/carosa-page-01.png",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "src": "/assets/pdf-pages/carosa-page-02.png",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "src": "/assets/pdf-pages/carosa-page-03.png",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "src": "/assets/pdf-pages/carosa-page-04.png",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "src": "/assets/pdf-pages/carosa-page-05.png",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "src": "/assets/pdf-pages/carosa-page-06.png",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "src": "/assets/pdf-pages/carosa-page-07.png",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "src": "/assets/pdf-pages/carosa-page-08.png",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "src": "/assets/pdf-pages/carosa-page-09.png",
+      "width": 2880,
+      "height": 1620
+    }
+  ]
+}

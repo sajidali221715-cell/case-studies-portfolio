@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/cricdope/((?!.*\\.).*)", "destination": "/cricdope/index.html" },
+    { "source": "/carosa/((?!.*\\.).*)", "destination": "/carosa/index.html" },
+    { "source": "/rhv/((?!.*\\.).*)", "destination": "/rhv/index.html" },
+    { "source": "/way/((?!.*\\.).*)", "destination": "/way/index.html" },
+    { "source": "/builderspool/((?!.*\\.).*)", "destination": "/builderspool/index.html" },
+    { "source": "/mfa/((?!.*\\.).*)", "destination": "/mfa/index.html" }
+  ]
+}
