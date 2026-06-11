@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #2A3A92;
+  --color-brand-green: #8EC73E;
+  --color-brand-blue-light: #3e50b4;
+  --color-brand-green-light: #a4db52;
+  --font-sans: var(--font-inter), var(--font-geist-sans), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+/* Lenis smooth scrolling compatibility overrides */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom premium image placeholder styling */
+.image-placeholder {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px dashed rgba(42, 58, 146, 0.25);
+  background: linear-gradient(135deg, rgba(42, 58, 146, 0.03) 0%, rgba(142, 199, 62, 0.03) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  text-align: center;
+  min-height: 350px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image-placeholder:hover {
+  border-color: rgba(42, 58, 146, 0.5);
+  background: linear-gradient(135deg, rgba(42, 58, 146, 0.06) 0%, rgba(142, 199, 62, 0.06) 100%);
+  box-shadow: 0 10px 30px -15px rgba(42, 58, 146, 0.1);
+}
+
+.dark .image-placeholder {
+  border: 1px dashed rgba(142, 199, 62, 0.25);
+  background: linear-gradient(135deg, rgba(42, 58, 146, 0.08) 0%, rgba(142, 199, 62, 0.04) 100%);
+}
+
+.dark .image-placeholder:hover {
+  border-color: rgba(142, 199, 62, 0.5);
+  background: linear-gradient(135deg, rgba(42, 58, 146, 0.12) 0%, rgba(142, 199, 62, 0.08) 100%);
+  box-shadow: 0 10px 30px -15px rgba(142, 199, 62, 0.2);
+}
+
+/* Subtle background mesh gradient patterns for premium feel */
+.bg-mesh-gradient {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(42, 58, 146, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(142, 199, 62, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(42, 58, 146, 0.04) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(142, 199, 62, 0.04) 0px, transparent 50%);
+}
+
+.dark .bg-mesh-gradient {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(42, 58, 146, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(142, 199, 62, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(42, 58, 146, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(142, 199, 62, 0.08) 0px, transparent 50%);
+}
+
+/* Custom premium 3D float animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Floor shadow under the car that syncs with floating */
+.car-floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0) 70%);
+  filter: blur(5px);
+  transform: rotateX(60deg);
+}
+
+@keyframes shadowScale {
+  0%, 100% {
+    transform: scale(1) rotateX(60deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.85) rotateX(60deg);
+    opacity: 0.6;
+  }
+}
+
+.animate-shadow-scale {
+  animation: shadowScale 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Global premium vector noise overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.015;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+

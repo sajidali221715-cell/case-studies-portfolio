@@ -23,19 +23,19 @@ proxy.on('error', (err, req, res) => {
 // Project dev configurations
 const projects = {
   carosa: {
-    port: 3001,
+    port: 3007,
     dir: path.join(rootDir, 'projects', 'carosa'),
-    configFile: 'next.config.mjs',
-    configContent: `/** @type {import('next').NextConfig} */
-const nextConfig = {
+    configFile: 'next.config.ts',
+    configContent: `import type { NextConfig } from "next";
+const nextConfig: NextConfig = {
   basePath: '/carosa',
+  reactStrictMode: true,
   images: {
-    unoptimized: true,
-    formats: ["image/avif", "image/webp"]
+    unoptimized: true
   }
 };
 export default nextConfig;`,
-    buildCommand: 'npx next dev -p 3001 -H 127.0.0.1'
+    buildCommand: 'npx next dev -p 3007 -H 127.0.0.1'
   },
   way: {
     port: 3002,
@@ -263,8 +263,8 @@ const server = http.createServer(async (req, res) => {
       const decodedUrl = decodeURIComponent(req.url.split('?')[0]);
       
       const searchPaths = [
-        path.join(rootDir, 'projects', 'way', 'public', decodedUrl),
         path.join(rootDir, 'projects', 'carosa', 'public', decodedUrl),
+        path.join(rootDir, 'projects', 'way', 'public', decodedUrl),
         path.join(rootDir, 'projects', 'cricdope', 'public', decodedUrl),
         path.join(rootDir, 'projects', 'rhv', 'public', decodedUrl),
         path.join(rootDir, 'projects', 'mfa', 'public', decodedUrl),

@@ -6,8 +6,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/cricdope/((?!.*\\.).*)", "destination": "/cricdope/index.html" },
     { "source": "/carosa/((?!.*\\.).*)", "destination": "/carosa/index.html" },
+    { "source": "/cricdope/((?!.*\\.).*)", "destination": "/cricdope/index.html" },
     { "source": "/rhv/((?!.*\\.).*)", "destination": "/rhv/index.html" },
     { "source": "/way/((?!.*\\.).*)", "destination": "/way/index.html" },
     { "source": "/builderspool/((?!.*\\.).*)", "destination": "/builderspool/index.html" },

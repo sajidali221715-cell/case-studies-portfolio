@@ -46,6 +46,24 @@ try {
   // 3. Define projects and their build process
   const projects = [
     {
+      name: 'carosa',
+      type: 'next',
+      dir: path.join(rootDir, 'projects', 'carosa'),
+      configFile: 'next.config.ts',
+      configContent: `import type { NextConfig } from "next";
+const nextConfig: NextConfig = {
+  output: 'export',
+  basePath: '/carosa',
+  reactStrictMode: true,
+  images: {
+    unoptimized: true
+  }
+};
+export default nextConfig;`,
+      buildCommand: 'npx next build',
+      outputFolder: 'out'
+    },
+    {
       name: 'builderspool',
       type: 'vite',
       dir: path.join(rootDir, 'projects', 'builderspool'),
@@ -58,24 +76,6 @@ try {
       dir: path.join(rootDir, 'projects', 'mfa'),
       buildCommand: 'npx vite build --base=/mfa/',
       outputFolder: 'dist'
-    },
-    {
-      name: 'carosa',
-      type: 'next',
-      dir: path.join(rootDir, 'projects', 'carosa'),
-      configFile: 'next.config.mjs',
-      configContent: `/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: 'export',
-  basePath: '/carosa',
-  images: {
-    unoptimized: true,
-    formats: ["image/avif", "image/webp"]
-  }
-};
-export default nextConfig;`,
-      buildCommand: 'npx next build',
-      outputFolder: 'out'
     },
     {
       name: 'way',
@@ -249,8 +249,8 @@ export default nextConfig;`,
   // 5. Merge all public/static assets from projects to the root dist folder for path resolving
   console.log('\n🚚 Merging static assets to root dist folder for absolute path resolving...');
   const assetSources = [
-    { src: path.join(rootDir, 'projects', 'way', 'public'), dest: distDir },
     { src: path.join(rootDir, 'projects', 'carosa', 'public'), dest: distDir },
+    { src: path.join(rootDir, 'projects', 'way', 'public'), dest: distDir },
     { src: path.join(rootDir, 'projects', 'cricdope', 'public'), dest: distDir },
     { src: path.join(rootDir, 'projects', 'rhv', 'public'), dest: distDir },
     { src: path.join(rootDir, 'projects', 'mfa', 'public'), dest: distDir },
